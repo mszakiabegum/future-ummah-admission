@@ -131,6 +131,14 @@ footer b{color:var(--gold)}
 .sticky .a1{background:var(--gold);color:#2e2660}.sticky .a2{background:var(--wa);color:#fff}.sticky .a3{background:rgba(255,255,255,.14);color:#fff}
 @media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1668068781665672');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1668068781665672&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <header class="top">
@@ -389,7 +397,7 @@ footer b{color:var(--gold)}
     if(v("nt")) text.push("মন্তব্য: "+v("nt"));
     sending=true; btn.disabled=true; btn.textContent="জমা হচ্ছে… অনুগ্রহ করে অপেক্ষা করুন";
     say("⏳ আপনার আবেদন জমা হচ্ছে… (ব্যস্ততা বেশি হলে কয়েক সেকেন্ড লাগতে পারে)");
-    sendTG(text.join("\n"),0).then(done).catch(function(){
+    sendTG(text.join("\n"),0).then(function(){ try{ fbq("track","Lead"); }catch(_){} done(); }).catch(function(){
       sending=false; btn.disabled=false; btn.textContent="আবেদন জমা দিন";
       say("⚠️ এই মুহূর্তে আবেদন জমা দেওয়া যাচ্ছে না। ইন্টারনেট ঠিক আছে কি না দেখে আবার \"আবেদন জমা দিন\" চাপুন, অথবা সরাসরি কল করুন: 01744810796, 01716610257",true);
     });
